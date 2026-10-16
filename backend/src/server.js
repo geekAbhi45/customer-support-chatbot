@@ -1,0 +1,21 @@
+import express from "express";
+import cors from "cors";
+import { env } from "./config/env.js";
+import { connectDb } from "./config/db.js";
+import { connectRedis } from "./config/redis.js";
+import { connectRabbit } from "./config/rabbit.js";
+import chat from "./routes/chat.js";
+import health from "./routes/health.js";
+const app = express();
+app.use(cors({ origin: env.frontendUrl }));
+app.use(express.json({ limit: "1mb" }));
+app.use("/api/health", health);
+app.use("/api/chat", chat);
+app.use((err, _req, res, _next) => {
+  console.error(err);
+  res.status(500).json({ message: "Internal server error" });
+});
+await connectDb();
+await connectRedis();
+await connectRabbit();
+app.listen(env.port, () => console.log(`API http://localhost:${env.port}`));

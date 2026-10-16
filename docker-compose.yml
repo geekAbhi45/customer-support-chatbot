@@ -1,0 +1,22 @@
+services:
+  mongo:
+    image: mongo:8
+    container_name: fde-mongo
+    restart: unless-stopped
+    ports: ["27017:27017"]
+    volumes: ["mongo_data:/data/db"]
+
+  redis:
+    image: redis:7-alpine
+    container_name: fde-redis
+    restart: unless-stopped
+    ports: ["6379:6379"]
+
+  rabbitmq:
+    image: rabbitmq:4-management
+    container_name: fde-rabbitmq
+    restart: unless-stopped
+    ports: ["5672:5672", "15672:15672"]
+
+volumes:
+  mongo_data:
