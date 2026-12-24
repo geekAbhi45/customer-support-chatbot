@@ -2,7 +2,7 @@
 import Order from "../models/Order.js";
 import Ticket from "../models/Ticket.js";
 import { publishSupportEvent } from "../config/rabbit.js";
-import { searchKnowledgeBase } from "../services/knowledgeSearch.js";
+import { searchKnowledgeBase } from "../services/KnowledgeSearch.js";
 
 export const toolDefinitions = [
   {
