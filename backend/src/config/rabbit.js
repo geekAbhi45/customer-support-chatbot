@@ -8,7 +8,10 @@ export async function connectRabbit() {
   console.log("RabbitMQ connected");
 }
 export function publishSupportEvent(event) {
-  if (!channel) return;
+  if (!channel) {
+    console.log("RabbitMQ not connected, skipping event:", event.type);
+    return;
+  }
   channel.sendToQueue("support-events", Buffer.from(JSON.stringify(event)), {
     persistent: true,
   });

@@ -1,0 +1,15 @@
+{
+  "name": "fde-customer-support",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "cors": "latest",
+    "dotenv": "^18.0.7",
+    "express": "latest",
+    "mongoose": "^9.11.1",
+    "openai": "latest",
+    "redis": "latest",
+    "uuid": "latest"
+  }
+}
